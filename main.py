@@ -142,4 +142,4 @@ if __name__ == "__main__":
     while True:
         check_gold()
         check_news()
-        time.sleep(60)
+        time.sleep(300)
