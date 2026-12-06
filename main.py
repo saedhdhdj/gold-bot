@@ -85,10 +85,18 @@ def check_gold():
 
 send("✅ البوت الجديد اشتغل - فحص كل 3 دقايق + تنبيه أخبار قبل 20 دقيقة")
 
+last_heartbeat = 0
 while True:
     try:
         check_gold()
         check_news()
+        now_ts = time.time()
+        if now_ts - last_heartbeat > 3600:
+            last_heartbeat = now_ts
+            df = get_data()
+            if df is not None:
+                price_now = float(df.iloc[-1]['Close'])
+                send(f"💓 البوت شغال\nالسعر هلا: {price_now:.2f}\nمستني إشارة أو خبر...")
     except Exception as e:
         print(e)
-    time.sleep(180)  # 3 دقايق بالزبط
+    time.sleep(180)
