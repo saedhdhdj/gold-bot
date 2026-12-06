@@ -1,8 +1,8 @@
 import os, time, requests, yfinance as yf, pandas as pd
 from datetime import datetime, timedelta, timezone
 
-TOKEN = os.getenv("9160883520:AAEtngxIVhNETE0C2xPANlbDFxYS2cbQBn0")
-CHAT_ID = os.getenv("9256773649")
+TOKEN = ("9160883520:AAEtngxIVhNETE0C2xPANlbDFxYS2cbQBn0")
+CHAT_ID = ("9256773649")
 
 sent_zones = set()
 sent_news = set()
